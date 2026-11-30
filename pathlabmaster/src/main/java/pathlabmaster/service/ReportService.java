@@ -62,13 +62,13 @@ public class ReportService implements IReportService {
 		Map<String, String>parameterList1= new HashMap<>();
 		Map<String, Map<String, Integer>> reportStatus1 = new HashMap<>();
 		Map<String, Integer> status1 = new HashMap<>();
-		status1.put("a", 0);
-		status1.put("p", 0);
-		status1.put("s", 0);
-		status1.put("i", 0);
 		
 		Map<String, Integer> reportNames = new HashMap<>();
 		for (TestMaster test : reportRegistrationRequest.getTestList()) {
+			status1 = new HashMap<>();
+			status1.put("a", 0);
+			status1.put("p", 0);
+			status1.put("s", 0);
 			status1.put("i", Boolean.TRUE.equals(test.getIsImageUploadEnable())?1:0);
 			parameterList1= new HashMap<>();
 			List<ParameterMaster> parameterMasterList = parameterRepo.findByParameterIdIn(Utility.getIds(test.getParameterList()));
@@ -111,11 +111,13 @@ public class ReportService implements IReportService {
 		Map<String, Integer> status1 = new HashMap<>();
 		Map<String, String>parameterList1= new HashMap<>();
 		Map<String, Map<String, Integer>> reportStatus1 = reportMaster.getStatus1();
-		status1.put("a", 0);
-		status1.put("p", 0);
-		status1.put("s", 0);
+		
 		Map<String,Integer> reportNames = reportMaster.getReportNameList();
 		for(TestMaster test : reportRegistrationRequest.getTestList()) {
+			status1 = new HashMap<>();
+			status1.put("a", 0);
+			status1.put("p", 0);
+			status1.put("s", 0);
 			status1.put("i", Boolean.TRUE.equals(test.getIsImageUploadEnable())?1:0);
 			List<ParameterMaster> parameterMasterList = parameterRepo.findByParameterIdIn(Utility.getIds(test.getParameterList()));
 			for(ParameterMaster parameter : parameterMasterList) {

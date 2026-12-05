@@ -51,9 +51,15 @@ public class PatientService implements IPatientService {
 	@Override
 	public Response updatePatient(PatientMaster patientDetails) {
 		patientDetails.setUpdatedAt(Utility.getCurrentTime());
-		PatientMaster savedPatient = patientRepo.save(patientDetails);
-		System.out.println(savedPatient.getPatientId()); 
-		return new Response(ResponseStatus.success, 1, "Patient Update successfully", savedPatient);
+		Optional<LabMaster> labMaster =  labRepo.findById(patientDetails.getLabId());
+		LabMaster lab = labMaster.get();
+		if(lab.getPatientCountAlloted()>=1 && lab.getSbuscriptionEndDate().compareTo(Utility.getTodayDate()) > 0) {
+			PatientMaster savedPatient = patientRepo.save(patientDetails);
+			System.out.println(savedPatient.getPatientId()); 
+			return new Response(ResponseStatus.success, 1, "Patient Update successfully", savedPatient);
+		}else {
+			return new Response(ResponseStatus.failure, 0, "Your Subscriptions is Expired Please Contact Admin",null);
+		}
 	}
 	
 	@Override

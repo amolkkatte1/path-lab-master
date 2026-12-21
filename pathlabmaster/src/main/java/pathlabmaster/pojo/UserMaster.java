@@ -32,6 +32,10 @@ public class UserMaster {
 	private String createdAt;
 	private Long createdBy;
 	
+	public UserMaster() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
 	public UserMaster(LabRegistrationInput labDetailsInput) {
 		this.labId = labDetailsInput.getLabId();
 		this.labName=labDetailsInput.getLabName();

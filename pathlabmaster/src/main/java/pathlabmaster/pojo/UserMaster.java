@@ -32,6 +32,28 @@ public class UserMaster {
 	private String createdAt;
 	private Long createdBy;
 	
+	public UserMaster(LabRegistrationInput labDetailsInput) {
+		this.labId = labDetailsInput.getLabId();
+		this.labName=labDetailsInput.getLabName();
+		this.firstName=labDetailsInput.getFirstName();
+		this.lastName=labDetailsInput.getLastName();
+		this.personalMobileNumber=labDetailsInput.getPersonalMobileNumber();
+		this.workMobileNumber=labDetailsInput.getWorkMobileNumber();
+		this.mailId=labDetailsInput.getMailId();
+		this.address=labDetailsInput.getAddress();
+		this.landmark=labDetailsInput.getLandmark();
+		this.city=labDetailsInput.getCity();
+		this.district=labDetailsInput.getDistirct();
+		this.state=labDetailsInput.getState();
+		this.country=labDetailsInput.getCountry();
+		this.pincode=labDetailsInput.getPincode();
+		this.userTypeId = labDetailsInput.getUserTypeId();
+		this.userTypeName=labDetailsInput.getUserTypeName();
+		this.userName=labDetailsInput.getUserName();
+		this.password=labDetailsInput.getPassword();
+		this.updatedBy = labDetailsInput.getUpdatedBy();
+		this.createdBy = labDetailsInput.getCreatedBy();
+	}
 	public Long getUserId() {
 		return userId;
 	}

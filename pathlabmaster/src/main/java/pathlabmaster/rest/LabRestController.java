@@ -11,6 +11,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import pathlabmaster.pojo.LabMaster;
+import pathlabmaster.pojo.LabRegistrationInput;
 import pathlabmaster.service.ILabService;
 import pathlabmaster.utility.Response;
 import pathlabmaster.utility.Utility;
@@ -67,5 +68,11 @@ public class LabRestController {
 		System.out.println("Delete Lab Api Completed : "+Utility.toJsonString(response));
 	    return response;
 	}
-	
+	@PostMapping("/register")
+	public Response registerLab(@RequestBody LabRegistrationInput labDetails) throws JsonProcessingException {
+		System.out.println("Create Lab Api Started : "+Utility.toJsonString(labDetails));
+		Response response =labService.registerLab(labDetails);
+		System.out.println("Create Lab Api Completed : "+Utility.toJsonString(response));
+	    return response;
+	}
 }

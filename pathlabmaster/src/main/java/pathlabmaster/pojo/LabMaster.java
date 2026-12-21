@@ -33,6 +33,26 @@ public class LabMaster {
 		super();
 		// TODO Auto-generated constructor stub
 	}
+	public LabMaster(LabRegistrationInput labDetailsInput) {
+		this.labName=labDetailsInput.getLabName();
+		this.firstName=labDetailsInput.getFirstName();
+		this.lastName=labDetailsInput.getLastName();
+		this.personalMobileNumber=labDetailsInput.getPersonalMobileNumber();
+		this.workMobileNumber=labDetailsInput.getWorkMobileNumber();
+		this.mailId=labDetailsInput.getMailId();
+		this.address=labDetailsInput.getAddress();
+		this.landmark=labDetailsInput.getLandmark();
+		this.city=labDetailsInput.getCity();
+		this.distirct=labDetailsInput.getDistirct();
+		this.state=labDetailsInput.getState();
+		this.country=labDetailsInput.getCountry();
+		this.pincode=labDetailsInput.getPincode();
+		this.sbuscriptionStartDate=labDetailsInput.getSbuscriptionStartDate();
+		this.sbuscriptionEndDate=labDetailsInput.getSbuscriptionEndDate();
+		this.patientCountAlloted=labDetailsInput.getPatientCountAlloted();
+		this.createdBy=labDetailsInput.getCreatedBy();
+		this.updatedBy=labDetailsInput.getUpdatedBy();
+	}
 	public Long getLabId() {
 		return labId;
 	}

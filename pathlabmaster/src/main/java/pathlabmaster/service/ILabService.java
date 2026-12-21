@@ -1,6 +1,10 @@
 package pathlabmaster.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+
 import pathlabmaster.pojo.LabMaster;
+import pathlabmaster.pojo.LabRegistrationInput;
 import pathlabmaster.utility.Response;
 
 public interface ILabService {
@@ -14,5 +18,7 @@ public interface ILabService {
 	Response getLabList();
 
 	Response deleteLab(LabMaster labDetails);
+
+	Response registerLab(LabRegistrationInput labDetails) throws JsonMappingException, JsonProcessingException;
 
 }

@@ -10,4 +10,6 @@ public interface TestMasterRepository extends JpaRepository<TestMaster, Long> {
 	List<TestMaster> findByTestIdIn(List<Long> testIds);
 
 	List<TestMaster> findByCreatedBy(long l);
+
+	List<TestMaster> findByLabId(Long labId);
 }

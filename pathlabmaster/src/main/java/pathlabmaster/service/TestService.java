@@ -79,6 +79,11 @@ public class TestService implements ITestService {
 	@Override
 	public Response getTestList(Long labId) {
 		List<TestMaster> testList = testRepo.findByCreatedBy(20251202131602460L);
+		List<TestMaster> testListForLab = testRepo.findByLabId(labId);
+		Map<String,TestMaster> testMapping = new HashMap<>();
+		for(TestMaster test : testListForLab) {
+			testMapping.put(test.getTestName(), test);
+		}
 		List<TestMaster> testListNew = new ArrayList<>();
 		List<TestChargesMaster> chargesList = testChargesRepo.findByLabId(labId);
 		if(chargesList!=null && !chargesList.isEmpty()) {
@@ -87,9 +92,17 @@ public class TestService implements ITestService {
 				chargesMap.put(test.getTestChargesId(), test.getTestCharges());
 			}
 			for(TestMaster test:testList) {
-				test.setTestCharges(chargesMap.containsKey(test.getTestId()) ?chargesMap.get(test.getTestId()):test.getTestCharges());
-				test.setLabId(labId);
-				testListNew.add(test);
+				if(testMapping.containsKey(test.getTestName())) {
+					TestMaster test1 = testMapping.get(test.getTestName());
+					test1.setTestCharges(chargesMap.containsKey(test1.getTestId()) ?chargesMap.get(test1.getTestId()):test1.getTestCharges());
+					test1.setLabId(labId);
+					testListNew.add(test1);
+				}else {
+					test.setTestCharges(chargesMap.containsKey(test.getTestId()) ?chargesMap.get(test.getTestId()):test.getTestCharges());
+					test.setLabId(labId);
+					testListNew.add(test);
+				}
+				
 			}
 		}
 		if (testListNew == null || testListNew.isEmpty()) {

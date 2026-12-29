@@ -80,9 +80,9 @@ public class UserRestController {
 	@PostMapping("/reset/password")
 	public Response resetPassword(@RequestParam String userName, @RequestParam String currentPassword,
 			@RequestParam String newPassword,@RequestParam Long updatedBy,@RequestParam Long labId) throws JsonProcessingException {
-
+		System.out.println("User Password update Api Started : "+Utility.toJsonString(userName));
 		Response response = userService.resetPassword(userName, currentPassword, newPassword,updatedBy,labId);
-
+		System.out.println("User Password update Api Started : "+Utility.toJsonString(response));
 		return response;
 	}
 	

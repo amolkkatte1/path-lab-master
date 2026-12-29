@@ -1,5 +1,7 @@
 package pathlabmaster.rest;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -78,11 +80,20 @@ public class UserRestController {
 	}
 	
 	@PostMapping("/reset/password")
-	public Response resetPassword(@RequestParam String userName, @RequestParam String currentPassword,
-			@RequestParam String newPassword,@RequestParam Long updatedBy,@RequestParam Long labId) throws JsonProcessingException {
-		System.out.println("User Password update Api Started : "+Utility.toJsonString(userName));
-		Response response = userService.resetPassword(userName, currentPassword, newPassword,updatedBy,labId);
-		System.out.println("User Password update Api Started : "+Utility.toJsonString(response));
+	public Response resetPassword(@RequestBody Map<String, Object> userDetails) throws JsonProcessingException {
+
+		String userName = (String) userDetails.get("userName");
+		String currentPassword = (String) userDetails.get("currentPassword");
+		String newPassword = (String) userDetails.get("newPassword");
+		Long updatedBy = Long.valueOf(userDetails.get("updatedBy").toString());
+		Long labId = Long.valueOf(userDetails.get("labId").toString());
+
+		System.out.println("User Password update API Started : " + userName);
+
+		Response response = userService.resetPassword(userName, currentPassword, newPassword, updatedBy, labId);
+
+		System.out.println("User Password update API Completed : " + Utility.toJsonString(response));
+
 		return response;
 	}
 	

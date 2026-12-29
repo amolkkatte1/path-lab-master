@@ -17,4 +17,6 @@ public interface IUserService {
 
 	Response login(UserMaster userDetails);
 
+	Response resetPassword(String userName, String currentPassword, String newPassword, Long updatedBy, Long labId);
+
 }

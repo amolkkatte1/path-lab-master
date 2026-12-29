@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pathlabmaster.dao.UserMasterRepository;
+import pathlabmaster.pojo.LabRegistrationInput;
 import pathlabmaster.pojo.UserMaster;
 import pathlabmaster.utility.Response;
 import pathlabmaster.utility.ResponseStatus;
@@ -77,4 +78,36 @@ public class UserService implements IUserService {
 			return new Response(ResponseStatus.failure, 0, "Invalid username or password");
 		}
 	}
+	
+	public boolean userExist(String userName,String password) {
+		Optional<UserMaster> optionalUser = userRepo.findByUserNameAndPassword(userName,password);
+		if (optionalUser.isPresent()) {
+		    UserMaster user = optionalUser.get();
+		    return true;
+		} else {
+			return false;
+		}
+	}
+
+	@Override
+	public Response resetPassword(String userName, String currentPassword, String newPassword, Long updatedBy, Long labId) {
+		Optional<UserMaster> optionalUser = userRepo.findByUserNameAndPassword(userName,currentPassword);
+		 UserMaster user = null;
+		if (optionalUser.isPresent()) {
+		    user = optionalUser.get();
+		} 
+		if(user!=null && !userExist(userName,newPassword)) {
+			user.setPassword(newPassword);
+			user.setUpdatedBy(updatedBy);
+			user.setUpdatedAt(Utility.getCurrentTime());
+			UserMaster savedUser = userRepo.save(user);
+			return new Response(ResponseStatus.success, 1, "User Password updated successfully", savedUser);
+		}else if(user==null) {
+			return new Response(ResponseStatus.failure, 0, "Current Password is Wrong Please try again", null);
+		}else {
+			return new Response(ResponseStatus.failure, 0, "New Password not available plese use another password", null);
+		}
+	}
+
+	
 }

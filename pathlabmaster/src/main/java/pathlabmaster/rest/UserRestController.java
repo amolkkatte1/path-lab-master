@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -74,6 +75,15 @@ public class UserRestController {
 		Response response =userService.login(userDetails);
 		System.out.println("User login Api Completed : "+Utility.toJsonString(response));
 	    return response;
+	}
+	
+	@PostMapping("/reset/password")
+	public Response resetPassword(@RequestParam String userName, @RequestParam String currentPassword,
+			@RequestParam String newPassword,@RequestParam Long updatedBy,@RequestParam Long labId) throws JsonProcessingException {
+
+		Response response = userService.resetPassword(userName, currentPassword, newPassword,updatedBy,labId);
+
+		return response;
 	}
 	
 }

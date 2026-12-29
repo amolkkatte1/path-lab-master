@@ -105,7 +105,7 @@ public class UserService implements IUserService {
 		}else if(user==null) {
 			return new Response(ResponseStatus.failure, 0, "Current Password is Wrong Please try again", null);
 		}else {
-			return new Response(ResponseStatus.failure, 0, "New Password not available plese use another password", null);
+			return new Response(ResponseStatus.failure, 0, "New Password not available please use another password", null);
 		}
 	}
 

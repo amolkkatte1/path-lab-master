@@ -28,6 +28,8 @@ public interface IParameterService {
 
 	Response saveParameterRange(ParameterRangeMaster parameterDetails);
 
+	Response getRange(Long testId, Long labId);
+
 	
 
 }

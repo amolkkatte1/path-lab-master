@@ -94,4 +94,12 @@ public class ParameterRestController {
 		return response;
 
 	}
+	
+	@GetMapping("/range/testId/{testId}/labId/{labId}")
+	public Response getRange(@PathVariable Long testId,@PathVariable Long labId) throws JsonProcessingException {
+		System.out.println("Get getRange Api Started : " + testId);
+		Response response = parameterService.getRange(testId,labId);
+		System.out.println("Get getRange Api Completed : " + Utility.toJsonString(response));
+		return response;
+	}
 }

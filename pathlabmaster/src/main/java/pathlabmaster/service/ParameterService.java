@@ -135,4 +135,16 @@ public class ParameterService implements IParameterService {
 				savedObject);
 	}
 
+	@Override
+	public Response getRange(Long testId, Long labId) {
+		Optional<ParameterRangeMaster> existingObject = parameterRengeRepo.findByTestIdAndLabId(testId, labId);
+
+		if (existingObject.isPresent()) {
+			ParameterRangeMaster existing = existingObject.get();
+			return new Response(ResponseStatus.success, 1, "getRange successfully", existing);
+		} else {
+			return new Response(ResponseStatus.failure, 0, "getRange failed", null);
+		}
+	}
+
 }

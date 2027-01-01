@@ -2,6 +2,7 @@ package pathlabmaster.rest;
 
 import java.io.IOException;
 
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -139,5 +140,19 @@ public class ReportRestController {
 		return ResponseEntity.ok()
 				.header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + pdfResponse.getFileName() + "\"")
 				.contentType(MediaType.APPLICATION_PDF).body(pdfResponse.getPdf());
+	}
+	@PostMapping("/push")
+	public Response getReportsByFilter(@RequestBody JSONObject jsonObject)
+	        throws JsonProcessingException {
+
+	    System.out.println("getReportsByFilter Api Started : "
+	            + Utility.toJsonString(jsonObject));
+
+	    Response response = null;
+
+	    System.out.println("getReportsByFilter Api Completed : "
+	            + Utility.toJsonString(response));
+
+	    return response;
 	}
 }

@@ -14,6 +14,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import pathlabmaster.pojo.ParameterMaster;
+import pathlabmaster.pojo.ParameterRangeMaster;
+import pathlabmaster.pojo.TestMaster;
 import pathlabmaster.service.IParameterService;
 import pathlabmaster.utility.Response;
 import pathlabmaster.utility.Utility;
@@ -83,5 +85,13 @@ public class ParameterRestController {
 		Response response =parameterService.createParameterList(parameterDetailList);
 		System.out.println("Create Parameter Api Completed : "+Utility.toJsonString(response));
 	    return response;
+	}
+	@PostMapping("/range/save")
+	public Response saveParameterRange(@RequestBody ParameterRangeMaster parameterDetails) throws JsonProcessingException {
+		System.out.println("saveParameterRange Api Started : " + Utility.toJsonString(parameterDetails));
+		Response response = parameterService.saveParameterRange(parameterDetails);
+		System.out.println("saveParameterRange Api Completed : " + Utility.toJsonString(response));
+		return response;
+
 	}
 }

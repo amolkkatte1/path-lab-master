@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
 import pathlabmaster.pojo.ParameterMaster;
+import pathlabmaster.pojo.ParameterRangeMaster;
 import pathlabmaster.utility.Response;
 
 public interface IParameterService {
@@ -24,6 +25,8 @@ public interface IParameterService {
 
 
 	Response createParameterList(List<ParameterMaster> parameterDetailList);
+
+	Response saveParameterRange(ParameterRangeMaster parameterDetails);
 
 	
 

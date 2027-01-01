@@ -11,8 +11,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
 import pathlabmaster.dao.ParameterMasterRepository;
+import pathlabmaster.dao.ParameterRangeMasterRepository;
 import pathlabmaster.dao.TestMasterRepository;
 import pathlabmaster.pojo.ParameterMaster;
+import pathlabmaster.pojo.ParameterRangeMaster;
 import pathlabmaster.pojo.TestMaster;
 import pathlabmaster.utility.Response;
 import pathlabmaster.utility.ResponseStatus;
@@ -23,6 +25,9 @@ public class ParameterService implements IParameterService {
 
 	@Autowired
 	private ParameterMasterRepository parameterRepo;
+	@Autowired
+	private ParameterRangeMasterRepository parameterRengeRepo;
+	
 	@Autowired
 	private TestMasterRepository testRepo;
 	@Override
@@ -100,5 +105,34 @@ public class ParameterService implements IParameterService {
 		return new Response(ResponseStatus.success, 1, "Parameter created successfully", parameterIds);
 	}
 
-	
+	@Override
+	public Response saveParameterRange(ParameterRangeMaster parameterDetails) {
+		Optional<ParameterRangeMaster> existingObject = parameterRengeRepo
+				.findByTestIdAndLabId(parameterDetails.getTestId(), parameterDetails.getLabId());
+
+		if (existingObject.isPresent()) {
+
+			// UPDATE
+			ParameterRangeMaster existing = existingObject.get();
+
+			parameterDetails.setParameterRangeId(existing.getParameterRangeId());
+			parameterDetails.setCreatedAt(existing.getCreatedAt());
+			parameterDetails.setUpdatedAt(Utility.getCurrentTime());
+
+		} else {
+
+			// CREATE
+			parameterDetails.setParameterRangeId(Utility.generateId());
+			parameterDetails.setCreatedAt(Utility.getCurrentTime());
+			parameterDetails.setUpdatedAt(Utility.getCurrentTime());
+		}
+
+		ParameterRangeMaster savedObject = parameterRengeRepo.save(parameterDetails);
+
+		return new Response(ResponseStatus.success, 1,
+				existingObject.isPresent() ? "Parameter Range Updated successfully"
+						: "Parameter Range Saved successfully",
+				savedObject);
+	}
+
 }

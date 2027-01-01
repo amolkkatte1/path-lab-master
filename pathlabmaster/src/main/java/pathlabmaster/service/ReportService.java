@@ -258,8 +258,8 @@ public class ReportService implements IReportService {
 			}
 			
 			for (ParameterMaster parameter : parameterMasterList) {
-				if(allParameterRangeList.containsKey(String.valueOf(parameter.getParameterId()))) {
-					Map<String, ParameterRange> rangeDetails = allParameterRangeList.get(String.valueOf(parameter.getParameterId()));
+				if(allParameterRangeList.containsKey(parameter.getParameterId())) {
+					Map<String, ParameterRange> rangeDetails = allParameterRangeList.get(parameter.getParameterId());
 					if (rangeDetails.containsKey(rangeObject)) {
 						ParameterRange range = rangeDetails.get(rangeObject);
 						parameter.setUpperRange(range.getUpper() != null ? range.getUpper() : parameter.getUpperRange());

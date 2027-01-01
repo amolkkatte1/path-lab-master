@@ -188,6 +188,7 @@ public class ReportService implements IReportService {
 		return new Response(ResponseStatus.success, 1, "Get Reports successfully", reportMasterResponseList);
 	}
 
+	@SuppressWarnings("deprecation")
 	@Override
 	public ReportMaster convertReportMasterForUI(ReportMaster reportMaster)
 			throws JsonMappingException, JsonProcessingException {
@@ -240,13 +241,35 @@ public class ReportService implements IReportService {
 
 			Map<Long, ParameterMaster> parameterMasterMap = new HashMap<>(Math.max(16, parameterMasterList.size() * 2));
 
-//			List<ParameterRangeMaster> parameterRangeList = parameterRengeRepo.findByTestIdIn(testIds);
-//			Map<Long, Map<String, ParameterRange>> allParameterRangeList = new HashMap<>();
-//			for(ParameterRangeMaster parameterRange : parameterRangeList) {
-//				Map<Long, Map<String, ParameterRange>> range = convertReferenceRange(parameterRange.getReffrenceRange());
-//				allParameterRangeList.putAll(range);
-//			}
+			List<ParameterRangeMaster> parameterRangeList = parameterRengeRepo.findByTestIdIn(testIds);
+			Map<Long, Map<String, ParameterRange>> allParameterRangeList = new HashMap<>();
+			for(ParameterRangeMaster parameterRange : parameterRangeList) {
+				allParameterRangeList.putAll(parameterRange.getReffrenceRange());
+			}
+			
+			PatientMaster patientDetails = patientMasterRepo.findByPatientId(reportMaster.getPatientId());
+			String rangeObject = "";
+			if(patientDetails.getPrefix().toLowerCase().contains("baby")) {
+				rangeObject="baby";
+			}else if(patientDetails.getGender().equalsIgnoreCase("male")) {
+				rangeObject="male";
+			}else {
+				rangeObject="female";
+			}
+			
 			for (ParameterMaster parameter : parameterMasterList) {
+				if(allParameterRangeList.containsKey(String.valueOf(parameter.getParameterId()))) {
+					Map<String, ParameterRange> rangeDetails = allParameterRangeList.get(String.valueOf(parameter.getParameterId()));
+					if (rangeDetails.containsKey(rangeObject)) {
+						ParameterRange range = rangeDetails.get(rangeObject);
+						parameter.setUpperRange(range.getUpper() != null ? range.getUpper() : parameter.getUpperRange());
+
+						parameter.setLowerRange(range.getLower() != null ? range.getLower() : parameter.getLowerRange());
+
+						parameter.setParameterRange(range.getRange() != null && !range.getRange().isBlank() ? range.getRange(): parameter.getParameterRange());
+
+					}
+				}
 				parameterMasterMap.put(parameter.getParameterId(), parameter);
 			}
 

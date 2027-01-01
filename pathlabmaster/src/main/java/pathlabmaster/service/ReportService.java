@@ -2,6 +2,7 @@ package pathlabmaster.service;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -12,14 +13,19 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import pathlabmaster.dao.ParameterMasterRepository;
+import pathlabmaster.dao.ParameterRangeMasterRepository;
 import pathlabmaster.dao.PatientFilterRequest;
 import pathlabmaster.dao.PatientMasterRepository;
 import pathlabmaster.dao.ReportMasterRepository;
 import pathlabmaster.dao.TestMasterRepository;
 import pathlabmaster.pojo.ParameterDetails;
 import pathlabmaster.pojo.ParameterMaster;
+import pathlabmaster.pojo.ParameterRange;
+import pathlabmaster.pojo.ParameterRangeMaster;
 import pathlabmaster.pojo.PatientMaster;
 import pathlabmaster.pojo.ReportMaster;
 import pathlabmaster.pojo.ReportMasterResponse;
@@ -40,7 +46,8 @@ public class ReportService implements IReportService {
 	private PatientMasterRepository patientMasterRepo;
 	@Autowired
 	private TestMasterRepository testRepo;
-	
+	@Autowired
+	private ParameterRangeMasterRepository parameterRengeRepo;
 
 	@Override
 	public Response registerReport(ReportRegistrationRequest reportRegistrationRequest) throws JsonMappingException, JsonProcessingException {
@@ -233,6 +240,12 @@ public class ReportService implements IReportService {
 
 			Map<Long, ParameterMaster> parameterMasterMap = new HashMap<>(Math.max(16, parameterMasterList.size() * 2));
 
+//			List<ParameterRangeMaster> parameterRangeList = parameterRengeRepo.findByTestIdIn(testIds);
+//			Map<Long, Map<String, ParameterRange>> allParameterRangeList = new HashMap<>();
+//			for(ParameterRangeMaster parameterRange : parameterRangeList) {
+//				Map<Long, Map<String, ParameterRange>> range = convertReferenceRange(parameterRange.getReffrenceRange());
+//				allParameterRangeList.putAll(range);
+//			}
 			for (ParameterMaster parameter : parameterMasterList) {
 				parameterMasterMap.put(parameter.getParameterId(), parameter);
 			}

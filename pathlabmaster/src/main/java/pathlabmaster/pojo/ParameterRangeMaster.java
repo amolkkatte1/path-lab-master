@@ -22,7 +22,7 @@ public class ParameterRangeMaster {
 
 	private Long labId;
 	@JdbcTypeCode(SqlTypes.JSON)
-	private  Map<String,Map<Long, ParameterRange>> reffrenceRange;
+	private  Map<Long,Map<String, ParameterRange>> reffrenceRange;
 
 	private Long createdBy;
 
@@ -61,11 +61,11 @@ public class ParameterRangeMaster {
 		this.labId = labId;
 	}
 
-	public Map<String, Map<Long, ParameterRange>> getReffrenceRange() {
+	public Map<Long, Map<String, ParameterRange>> getReffrenceRange() {
 		return reffrenceRange;
 	}
 
-	public void setReffrenceRange(Map<String, Map<Long, ParameterRange>> reffrenceRange) {
+	public void setReffrenceRange(Map<Long, Map<String, ParameterRange>> reffrenceRange) {
 		this.reffrenceRange = reffrenceRange;
 	}
 

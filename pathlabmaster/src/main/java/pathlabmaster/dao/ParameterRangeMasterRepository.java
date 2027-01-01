@@ -11,4 +11,6 @@ import pathlabmaster.pojo.ParameterRangeMaster;
 public interface ParameterRangeMasterRepository extends JpaRepository<ParameterRangeMaster, Long> {
 	  Optional<ParameterRangeMaster> findByTestIdAndLabId(
 	            Long testId, Long labId);
+
+	  List<ParameterRangeMaster> findByTestIdIn(List<Long> testIds);
 }
